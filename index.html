@@ -5,16 +5,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>각양각칸</title>
-    <style>
-
-
-    </style>
+    <link rel="stylesheet" href="./css/style.css" />
+    <script defer src="./js/main.js"></script>
 </head>
 
 <body>
-    <div id="app"></div>
-
-    <script type="module" src="/src/main.js"></script>
+    <main class="page main-page">
+        <div class="asset locker-top" aria-hidden="true">
+            <img src="./assets/graphics/locker-top.svg" alt="" hidden />
+        </div>
+        <h1 class="asset main-lettering" aria-label="각양각칸">
+            <img src="./assets/lettering/main.svg" alt="" hidden />
+        </h1>
+        <nav class="main-menu" aria-label="전시 메뉴">
+            <ul>
+                <li><a href="./style.html">스타일 엮기 프로젝트<span class="menu-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="./about.html">각양각칸이란?<span class="menu-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="./locker.html">각양각칸 열어보기<span class="menu-arrow" aria-hidden="true">↗</span></a></li>
+                <li><a href="./archive.html">아카이빙<span class="menu-arrow" aria-hidden="true">↗</span></a></li>
+            </ul>
+        </nav>
+        <div class="asset locker-bottom" aria-hidden="true">
+            <img src="./assets/graphics/locker-bottom.svg" alt="" hidden />
+        </div>
+    </main>
 </body>
 
 </html>

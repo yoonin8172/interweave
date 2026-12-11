@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_1" data-name="레이어 1" xmlns="http://www.w3.org/2000/svg" width="436.17" height="136.53" viewBox="31.87 28.90 436.17 136.53" preserveAspectRatio="xMinYMin meet">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #262122;
+        stroke: #262122;
+        stroke-width: .88px;
+      }
+
+      .cls-1, .cls-2 {
+        stroke-miterlimit: 10;
+      }
+
+      .cls-2 {
+        fill: #fff;
+        stroke: #1a1a1a;
+        stroke-width: .88px;
+      }
+
+      .cls-3 {
+        fill: #1a1a1a;
+      }
+    </style>
+  </defs>
+  <g>
+    <rect class="cls-2" x="121.62" y="29.4" width="37.08" height="65.81"/>
+    <rect class="cls-2" x="162.7" y="29.4" width="37.08" height="65.81"/>
+    <rect class="cls-2" x="121.62" y="99.12" width="37.08" height="65.81"/>
+    <rect class="cls-2" x="162.7" y="99.12" width="37.08" height="65.81"/>
+    <rect class="cls-3" x="162.88" y="29.2" width="37.08" height="12.01"/>
+    <rect class="cls-3" x="135.6" y="56.32" width="65.9" height="12.01" transform="translate(230.87 -106.23) rotate(90)"/>
+    <rect class="cls-3" x="121.72" y="50.25" width="37.08" height="12.01" transform="translate(280.52 112.51) rotate(180)"/>
+    <rect class="cls-3" x="121.61" y="29.27" width="37.08" height="12.01" transform="translate(280.29 70.56) rotate(180)"/>
+    <rect class="cls-3" x="94.78" y="56.44" width="65.52" height="12.01" transform="translate(189.99 -65.09) rotate(90)"/>
+    <rect class="cls-3" x="121.72" y="83.19" width="37.08" height="12.01" transform="translate(280.52 178.39) rotate(180)"/>
+  </g>
+  <g>
+    <rect class="cls-2" x="210.95" y="29.4" width="37.08" height="65.81"/>
+    <rect class="cls-2" x="252.03" y="29.4" width="37.08" height="65.81"/>
+    <rect class="cls-2" x="210.95" y="99.12" width="37.08" height="65.81"/>
+    <rect class="cls-2" x="252.03" y="99.12" width="37.08" height="65.81"/>
+    <rect class="cls-3" x="250.15" y="56.34" width="65.9" height="12.01" transform="translate(345.45 -220.76) rotate(90)"/>
+    <ellipse class="cls-3" cx="229.49" cy="62.3" rx="18.43" ry="32.71"/>
+    <rect class="cls-3" x="252.11" y="119.97" width="37.08" height="12.01"/>
+    <rect class="cls-3" x="252.03" y="98.81" width="37.08" height="12.01"/>
+    <rect class="cls-3" x="238.65" y="139.35" width="38.76" height="12.01" transform="translate(403.39 -112.68) rotate(90)"/>
+    <rect class="cls-3" x="252.03" y="152.92" width="37.08" height="12.01"/>
+    <rect class="cls-3" x="266.72" y="109.59" width="32.76" height="12.01" transform="translate(398.7 -167.5) rotate(90)"/>
+  </g>
+  <g>
+    <rect class="cls-2" x="300.19" y="29.4" width="37.08" height="65.81"/>
+    <rect class="cls-2" x="341.27" y="29.4" width="37.08" height="65.81"/>
+    <rect class="cls-2" x="300.19" y="99.12" width="37.08" height="65.81"/>
+    <rect class="cls-2" x="341.27" y="99.12" width="37.08" height="65.81"/>
+    <ellipse class="cls-3" cx="318.73" cy="62.26" rx="18.43" ry="32.71"/>
+    <rect class="cls-3" x="341.23" y="29.4" width="37.08" height="12.01" transform="translate(719.55 70.81) rotate(180)"/>
+    <rect class="cls-3" x="341.23" y="50.29" width="37.08" height="12.01"/>
+    <rect class="cls-3" x="339.44" y="56.29" width="65.81" height="12.01" transform="translate(434.64 -310.04) rotate(90)"/>
+    <rect class="cls-3" x="321.12" y="126.17" width="65.52" height="12.01" transform="translate(486.06 -221.71) rotate(90)"/>
+    <rect class="cls-3" x="341.19" y="99.12" width="37.08" height="12.01"/>
+    <rect class="cls-3" x="339.58" y="126.29" width="65.52" height="12.01" transform="translate(504.64 -240.04) rotate(90)"/>
+  </g>
+  <g>
+    <rect class="cls-2" x="389.38" y="29.4" width="37.08" height="65.81"/>
+    <rect class="cls-2" x="430.46" y="29.4" width="37.08" height="65.81"/>
+    <rect class="cls-2" x="389.38" y="99.12" width="37.08" height="65.81"/>
+    <rect class="cls-2" x="430.46" y="99.12" width="37.08" height="65.81"/>
+    <rect class="cls-3" x="428.7" y="56.36" width="65.9" height="12.01" transform="translate(524.02 -399.28) rotate(90)"/>
+    <rect class="cls-3" x="389.35" y="29.4" width="37.08" height="12.01"/>
+    <rect class="cls-3" x="387.7" y="56.56" width="65.52" height="12.01" transform="translate(483.03 -357.89) rotate(90)"/>
+    <line class="cls-1" x1="467.54" y1="99.12" x2="430.46" y2="164.93"/>
+    <line class="cls-1" x1="430.46" y1="99.12" x2="467.54" y2="164.93"/>
+  </g>
+  <g>
+    <rect class="cls-2" x="32.37" y="29.4" width="37.08" height="65.81"/>
+    <rect class="cls-2" x="73.45" y="29.4" width="37.08" height="65.81"/>
+    <rect class="cls-2" x="32.37" y="99.12" width="37.08" height="65.81"/>
+    <rect class="cls-2" x="73.45" y="99.12" width="37.08" height="65.81"/>
+    <rect class="cls-3" x="32.38" y="152.92" width="37.08" height="12.01"/>
+    <path class="cls-3" d="M32.56,94.91l8.39-65.52h12.37l-8.39,65.52h-12.37Z"/>
+    <path class="cls-3" d="M69.64,94.91l-8.39-65.52h-12.37l8.39,65.52h12.37Z"/>
+    <line class="cls-1" x1="110.53" y1="99.12" x2="73.45" y2="164.93"/>
+    <line class="cls-1" x1="73.45" y1="99.12" x2="110.53" y2="164.93"/>
+  </g>
+</svg>

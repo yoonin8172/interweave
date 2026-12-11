@@ -1,0 +1,356 @@
+@font-face {
+  font-family: "Pretendard";
+  src: url("../assets/fonts/Pretendard-Medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  /* 색상과 본문 서체 */
+  --background-color: #f8f9fa;
+  --text-color: #1a1a1a;
+  --placeholder-color: #eceef0;
+  --archive-placeholder-color: #fff;
+  --font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-weight: 500;
+  /* Illustrator 아트보드에서 사용한 포인트 값을 화면 폭에 비례 적용합니다. */
+  --artboard-width-pt: 828;
+  --font-size-pt: 25;
+  --body-leading-pt: 40;
+  --body-font-size: calc(var(--layout-width) * var(--font-size-pt) / var(--artboard-width-pt));
+  --body-line-height: calc(var(--layout-width) * var(--body-leading-pt) / var(--artboard-width-pt));
+  --body-letter-spacing: -0.02em;
+  --menu-font-size: var(--body-font-size);
+  --menu-letter-spacing: -0.025em;
+
+  /* 데스크톱 최대 폭과 내부 페이지 공통 치수 */
+  --page-max-width: 600px;
+  --layout-width: min(100vw, var(--page-max-width));
+  --inner-gutter: calc(var(--layout-width) * 0.103);
+  --inner-top: calc(var(--layout-width) * 0.08);
+  --inner-bottom: calc(var(--layout-width) * 0.1);
+  --tap-size: 44px;
+  --home-width: calc(var(--layout-width) * 0.046);
+  --home-height: calc(var(--layout-width) * 0.08);
+  --home-font-size: 0.75rem;
+  --home-gap: calc(var(--layout-width) * 0.059);
+  --inner-lettering-height: calc(var(--layout-width) * 0.165);
+
+  /* 메인 페이지 */
+  --main-gutter-ratio: 0.0825;
+  --main-lettering-width-ratio: 0.996;
+  --locker-top-ratio: calc(691.69 / 116.11);
+  --locker-bottom-ratio: calc(691.69 / 371.23);
+  --main-lettering-ratio: calc(688.79 / 271.8);
+  --main-graphics-height-ratio: calc(
+    (1 - 2 * var(--main-gutter-ratio)) *
+    (1 / var(--locker-top-ratio) + var(--main-lettering-width-ratio) / var(--main-lettering-ratio) + 1 / var(--locker-bottom-ratio))
+  );
+  --main-viewport-height: 100vh;
+  --main-min-gap: min(6px, calc(var(--main-viewport-height) * 0.015));
+  --main-tap-size: min(var(--tap-size), calc(var(--main-viewport-height) * 0.12));
+  --main-menu-min-height: calc(4 * var(--main-tap-size));
+  --main-width: min(
+    var(--layout-width),
+    calc((var(--main-viewport-height) - var(--main-menu-min-height) - 5 * var(--main-min-gap) - 1px) / var(--main-graphics-height-ratio))
+  );
+  --main-gutter: calc(var(--main-width) * var(--main-gutter-ratio));
+  --main-top: calc(var(--main-width) * 0.09);
+  --main-bottom: calc(var(--main-width) * 0.1);
+  --main-lettering-width: calc(100% * var(--main-lettering-width-ratio));
+  --main-lettering-gap: calc(var(--main-width) * 0.0235);
+  --main-menu-top: calc(var(--main-width) * 0.105);
+  --main-menu-bottom: calc(var(--main-width) * 0.115);
+  --main-menu-inset: calc(var(--main-width) * 0.013);
+  --menu-row-spacing: calc(var(--main-width) * 0.116);
+  --main-menu-height: calc(var(--main-tap-size) + 3 * max(var(--main-tap-size), var(--menu-row-spacing)));
+
+  /* 소개, 키비주얼, 아카이브 */
+  --about-bottom: calc(var(--layout-width) * 0.132);
+  --about-copy-width: 93%;
+  --about-first-paragraph-width: 83%;
+  --about-copy-gap: var(--home-gap);
+  --paragraph-gap: calc(var(--layout-width) * 0.055);
+  --style-copy-width: 66%;
+  --style-copy-gap: calc(var(--layout-width) * 0.071);
+  --keyvisual-section-gap: calc(var(--about-copy-gap) * 2);
+  --keyvisual-copy-gap: calc(var(--layout-width) * 0.0335);
+  --keyvisual-copy-width: 90.4%;
+  --keyvisual-process-width: 78.15%;
+  --archive-photo-width: 86%;
+  --archive-gap: calc(var(--layout-width) * 0.095);
+
+  /* 내부 레터링 원본 비율과 이미지 임시 영역 비율 */
+  --about-lettering-ratio: calc(574.05 / 136.65);
+  --style-lettering-ratio: calc(436.17 / 136.53);
+  --archive-lettering-ratio: calc(347.06 / 136.54);
+  --keyvisual-lettering-ratio: calc(343.58 / 136.57);
+  --keyvisual-process-ratio: 514.045 / 271.595;
+  --archive-photo-ratio: 1.42 / 1;
+}
+
+@supports (height: 100svh) {
+  :root {
+    --main-viewport-height: 100svh;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable both-edges;
+}
+
+body {
+  margin: 0;
+  background: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight);
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.page {
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+}
+
+.asset:not(.has-image)::before {
+  content: "";
+  display: block;
+  aspect-ratio: var(--placeholder-ratio);
+  background: var(--placeholder-color);
+}
+
+.asset>img:not([hidden]) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.main-page {
+  max-width: var(--main-width);
+  height: var(--main-viewport-height);
+  padding-inline: var(--main-gutter);
+  display: grid;
+  align-content: start;
+  /* 높이가 부족하면 그래픽보다 여백 트랙과 메뉴 사이 간격을 먼저 줄입니다. */
+  grid-template-rows:
+    minmax(var(--main-min-gap), var(--main-top))
+    max-content
+    minmax(var(--main-min-gap), var(--main-lettering-gap))
+    max-content
+    minmax(var(--main-min-gap), var(--main-menu-top))
+    minmax(var(--main-menu-min-height), var(--main-menu-height))
+    minmax(var(--main-min-gap), var(--main-menu-bottom))
+    max-content
+    minmax(var(--main-min-gap), var(--main-bottom));
+}
+
+.main-page > .asset {
+  aspect-ratio: var(--placeholder-ratio);
+}
+
+.main-page > .asset > img:not([hidden]) {
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.locker-top {
+  --placeholder-ratio: var(--locker-top-ratio);
+  grid-row: 2;
+}
+
+.main-lettering {
+  --placeholder-ratio: var(--main-lettering-ratio);
+  grid-row: 4;
+  width: var(--main-lettering-width);
+}
+
+.locker-bottom {
+  --placeholder-ratio: var(--locker-bottom-ratio);
+  grid-row: 8;
+}
+
+.main-menu {
+  grid-row: 6;
+  margin-inline-start: var(--main-menu-inset);
+  font-size: min(var(--menu-font-size), calc(var(--main-width) * 0.07));
+  letter-spacing: var(--menu-letter-spacing);
+}
+
+.main-menu ul,
+.archive-list {
+  padding: 0;
+  list-style: none;
+}
+
+.main-menu ul {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.main-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  width: fit-content;
+  min-height: var(--main-tap-size);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu-arrow {
+  font-size: 0.9em;
+  line-height: 1;
+}
+
+.inner-page {
+  padding: var(--inner-top) var(--inner-gutter) var(--inner-bottom);
+}
+
+.about-page {
+  padding-block-end: var(--about-bottom);
+}
+
+.page-header {
+  margin-block-end: var(--home-gap);
+}
+
+.home-link {
+  position: relative;
+  display: block;
+  width: var(--home-width);
+  height: var(--home-height);
+  text-decoration: none;
+}
+
+.home-link:not(.has-image)::before {
+  content: "홈";
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: var(--home-font-size);
+}
+
+/* 홈 그래픽은 시안 크기를 유지하면서 터치 영역을 확보합니다. */
+.home-link::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: max(100%, var(--tap-size));
+  height: max(100%, var(--tap-size));
+}
+
+.home-link>img:not([hidden]),
+.inner-lettering>img:not([hidden]) {
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.home-link>img:not([hidden]) {
+  width: auto;
+  height: 100%;
+}
+
+.inner-lettering:not(.has-image)::before,
+.inner-lettering>img:not([hidden]) {
+  width: min(100%, calc(var(--inner-lettering-height) * var(--lettering-ratio)));
+  height: var(--inner-lettering-height);
+}
+
+.about-lettering {
+  --lettering-ratio: var(--about-lettering-ratio);
+}
+
+.style-lettering {
+  --lettering-ratio: var(--style-lettering-ratio);
+}
+
+.archive-lettering {
+  --lettering-ratio: var(--archive-lettering-ratio);
+}
+
+.keyvisual-lettering {
+  --lettering-ratio: var(--keyvisual-lettering-ratio);
+}
+
+.copy {
+  font-size: var(--body-font-size);
+  line-height: var(--body-line-height);
+  letter-spacing: var(--body-letter-spacing);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.copy p+p {
+  margin-block-start: var(--paragraph-gap);
+}
+
+.about-copy {
+  --paragraph-gap: var(--about-copy-gap);
+  width: var(--about-copy-width);
+  margin-block-start: var(--about-copy-gap);
+}
+
+.about-copy>p:first-child {
+  width: var(--about-first-paragraph-width);
+}
+
+.style-copy {
+  width: var(--style-copy-width);
+  margin-block-start: var(--style-copy-gap);
+}
+
+.keyvisual {
+  display: grid;
+  gap: var(--keyvisual-copy-gap);
+  margin-block-start: var(--keyvisual-section-gap);
+}
+
+.keyvisual-copy {
+  width: var(--keyvisual-copy-width);
+}
+
+.keyvisual-process {
+  --placeholder-ratio: var(--keyvisual-process-ratio);
+  width: var(--keyvisual-process-width);
+}
+
+.archive-list {
+  display: grid;
+  justify-items: start;
+  gap: var(--archive-gap);
+  margin-block-start: var(--archive-gap);
+}
+
+.archive-photo {
+  --placeholder-ratio: var(--archive-photo-ratio);
+  width: var(--archive-photo-width);
+}
+
+.archive-photo:nth-child(even) {
+  justify-self: end;
+}
+
+.archive-photo:not(.has-image)::before {
+  background: var(--archive-placeholder-color);
+  border: 1px solid var(--text-color);
+}

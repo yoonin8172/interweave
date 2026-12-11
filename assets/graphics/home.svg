@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_1" data-name="레이어 1" xmlns="http://www.w3.org/2000/svg" width="38.08" height="66.81" viewBox="22.52 15.16 38.08 66.81" preserveAspectRatio="xMinYMin meet">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: #1a1a1a;
+        stroke-miterlimit: 10;
+        stroke-width: .88px;
+      }
+
+      .cls-1, .cls-2 {
+        fill: #fff;
+      }
+
+      .cls-3 {
+        fill: #1a1a1a;
+      }
+    </style>
+  </defs>
+  <rect class="cls-1" x="23.02" y="15.66" width="37.08" height="65.81"/>
+  <polygon class="cls-3" points="23.02 48.57 60.1 48.57 41.56 15.66 23.02 48.57"/>
+  <rect class="cls-3" x="29.54" y="46.93" width="23.8" height="34.54"/>
+  <rect class="cls-2" x="44.33" y="48.57" width="6.01" height="6.01" transform="translate(98.9 4.23) rotate(90)"/>
+</svg>
