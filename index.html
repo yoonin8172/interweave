@@ -4,31 +4,41 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>각양각칸</title>
+    <title>각양각칸 열어보기 | 각양각칸</title>
     <link rel="stylesheet" href="./css/style.css" />
     <script defer src="./js/main.js"></script>
 </head>
 
 <body>
-    <main class="page main-page">
-        <div class="asset locker-top" aria-hidden="true">
-            <img src="./assets/graphics/locker-top.svg" alt="" hidden />
-        </div>
-        <h1 class="asset main-lettering" aria-label="각양각칸">
-            <img src="./assets/lettering/main.svg" alt="" hidden />
-        </h1>
-        <nav class="main-menu" aria-label="전시 메뉴">
-            <ul>
-                <li><a href="./style.html">스타일 엮기 프로젝트<span class="menu-arrow" aria-hidden="true">↗</span></a></li>
-                <li><a href="./about.html">각양각칸이란?<span class="menu-arrow" aria-hidden="true">↗</span></a></li>
-                <li><a href="./locker.html">각양각칸 열어보기<span class="menu-arrow" aria-hidden="true">↗</span></a></li>
-                <li><a href="./archive.html">아카이빙<span class="menu-arrow" aria-hidden="true">↗</span></a></li>
-            </ul>
+  <div class="page inner-page explore-page">
+    <header class="page-header">
+      <details class="site-menu">
+        <summary aria-label="전시 메뉴">
+          <span class="asset site-menu-icon" aria-hidden="true">
+            <img src="./assets/graphics/menu.svg" alt="" hidden />
+            <span class="asset-fallback menu-lines"></span>
+          </span>
+        </summary>
+        <nav aria-label="전시 페이지">
+          <ul>
+          <li><a href="./index.html" aria-current="page">각양각칸 열어보기</a></li>
+          <li><a href="./about.html">각양각칸이란?</a></li>
+          <li><a href="./style.html">스타일 엮기 프로젝트</a></li>
+          <li><a href="./archive.html">아카이빙</a></li>
+          </ul>
         </nav>
-        <div class="asset locker-bottom" aria-hidden="true">
-            <img src="./assets/graphics/locker-bottom.svg" alt="" hidden />
-        </div>
+      </details>
+    </header>
+    <main>
+      <h1 class="asset explore-lettering" aria-label="각양각칸 열어보기">
+        <img src="./assets/lettering/explore.svg" alt="" hidden />
+        <span class="asset-fallback">각양각칸 열어보기</span>
+      </h1>
+      <section class="exhibition-scroll" tabindex="0" aria-label="사물함 목록. 좌우로 스크롤하여 둘러보세요.">
+        <div class="exhibition-strip"></div>
+        <noscript><p>학생별 작업을 보려면 JavaScript를 켜 주세요.</p></noscript>
+      </section>
     </main>
+  </div>
 </body>
-
 </html>

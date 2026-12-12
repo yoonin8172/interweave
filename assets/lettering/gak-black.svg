@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_1" data-name="레이어 1" xmlns="http://www.w3.org/2000/svg" width="217.80" height="310.39130" viewBox="32.70 47.20435 217.80 310.39130" preserveAspectRatio="xMinYMin meet">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: #1a1a1a;
+      }
+
+      .cls-1, .cls-2 {
+        fill: #1a1a1a;
+        stroke-miterlimit: 10;
+        stroke-width: .85px;
+      }
+
+      .cls-3 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        stroke: #fff;
+      }
+    </style>
+  </defs>
+  <rect class="cls-1" x="33.2" y="47.92" width="216.8" height="308.96"/>
+  <g>
+    <rect class="cls-2" x="62.9" y="64.96" width="75.31" height="133.63"/>
+    <rect class="cls-2" x="146.32" y="64.96" width="75.31" height="133.63"/>
+    <rect class="cls-2" x="62.9" y="206.55" width="75.31" height="133.63"/>
+    <rect class="cls-2" x="146.32" y="206.55" width="75.31" height="133.63"/>
+    <rect class="cls-3" x="63.13" y="64.56" width="75.3" height="24.4"/>
+    <rect class="cls-3" x="146.72" y="64.56" width="75.3" height="24.4"/>
+    <rect class="cls-3" x="59.86" y="119.72" width="133.04" height="24.4" transform="translate(258.31 5.54) rotate(90)"/>
+    <rect class="cls-3" x="91.34" y="119.63" width="133.82" height="24.4" transform="translate(290.08 -26.42) rotate(90)"/>
+    <rect class="cls-3" x="146.2" y="206.76" width="75.3" height="24.4"/>
+    <rect class="cls-3" x="143.16" y="261.52" width="133.04" height="24.4" transform="translate(483.4 64.04) rotate(90)"/>
+  </g>
+</svg>

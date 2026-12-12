@@ -5,16 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>각양각칸 열어보기 | 각양각칸</title>
   <link rel="stylesheet" href="./css/style.css" />
+  <script defer src="./js/work-copy.js"></script>
   <script defer src="./js/main.js"></script>
 </head>
 <body>
-  <div class="page inner-page">
-    <header class="page-header">
-      <a class="asset home-link" href="./index.html" aria-label="홈으로 돌아가기">
-        <img src="./assets/graphics/home.svg" alt="" hidden />
-      </a>
-    </header>
-    <main></main>
+  <div class="page inner-page work-page">
+    <main>
+      <p class="copy" data-work-empty><a href="./index.html">각양각칸 열어보기</a></p>
+      <article data-work-detail hidden>
+        <header class="work-header">
+          <a class="asset work-back" href="./index.html" aria-label="사물함 목록으로 돌아가기">
+            <img src="./assets/graphics/back.svg" alt="" hidden />
+            <span class="asset-fallback" aria-hidden="true">←</span>
+          </a>
+          <p class="work-hint" data-work-hint aria-live="polite">포스터를 터치하면 사물함이 열려요</p>
+        </header>
+        <button class="work-image" type="button" data-work-toggle aria-label="사물함 열기">
+          <span class="asset work-view" data-work-image="poster">
+            <img alt="" hidden />
+            <span class="asset-fallback">대표 포스터</span>
+          </span>
+          <span class="asset work-view" data-work-image="locker" aria-hidden="true">
+            <img alt="" hidden />
+            <span class="asset-fallback">사물함 내부</span>
+          </span>
+        </button>
+        <div class="work-copy">
+          <h1 data-work-title></h1>
+          <p class="copy work-student" data-work-student></p>
+          <div class="copy work-description" data-work-description></div>
+        </div>
+      </article>
+    </main>
   </div>
 </body>
 </html>

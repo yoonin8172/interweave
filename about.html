@@ -10,9 +10,22 @@
 <body>
   <div class="page inner-page about-page">
     <header class="page-header">
-      <a class="asset home-link" href="./index.html" aria-label="홈으로 돌아가기">
-        <img src="./assets/graphics/home.svg" alt="" hidden />
-      </a>
+      <details class="site-menu">
+        <summary aria-label="전시 메뉴">
+          <span class="asset site-menu-icon" aria-hidden="true">
+            <img src="./assets/graphics/menu.svg" alt="" hidden />
+            <span class="asset-fallback menu-lines"></span>
+          </span>
+        </summary>
+        <nav aria-label="전시 페이지">
+          <ul>
+          <li><a href="./index.html">각양각칸 열어보기</a></li>
+          <li><a href="./about.html" aria-current="page">각양각칸이란?</a></li>
+          <li><a href="./style.html">스타일 엮기 프로젝트</a></li>
+          <li><a href="./archive.html">아카이빙</a></li>
+          </ul>
+        </nav>
+      </details>
     </header>
     <main>
       <h1 class="asset inner-lettering about-lettering" aria-label="각양각칸이란?">

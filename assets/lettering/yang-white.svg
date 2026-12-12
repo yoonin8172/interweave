@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_1" data-name="레이어 1" xmlns="http://www.w3.org/2000/svg" width="217.80" height="310.39130" viewBox="28.05 37.10435 217.80 310.39130" preserveAspectRatio="xMinYMin meet">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+        stroke: #1a1a1a;
+        stroke-miterlimit: 10;
+        stroke-width: .85px;
+      }
+
+      .cls-2 {
+        fill: #1a1a1a;
+      }
+    </style>
+  </defs>
+  <rect class="cls-1" x="28.55" y="37.82" width="216.8" height="308.96"/>
+  <g>
+    <rect class="cls-1" x="59.14" y="54.89" width="75.31" height="133.63"/>
+    <rect class="cls-1" x="142.56" y="54.89" width="75.31" height="133.63"/>
+    <rect class="cls-1" x="59.14" y="196.48" width="75.31" height="133.63"/>
+    <rect class="cls-1" x="142.56" y="196.48" width="75.31" height="133.63"/>
+    <rect class="cls-2" x="142.91" y="54.48" width="75.3" height="24.4"/>
+    <rect class="cls-2" x="142.91" y="97.08" width="75.3" height="24.4"/>
+    <rect class="cls-2" x="87.53" y="109.56" width="133.82" height="24.4" transform="translate(276.19 -32.68) rotate(90)"/>
+    <ellipse class="cls-2" cx="96.99" cy="121.8" rx="37.43" ry="66.42"/>
+    <ellipse class="cls-2" cx="180.03" cy="263.08" rx="37.43" ry="66.42"/>
+  </g>
+</svg>

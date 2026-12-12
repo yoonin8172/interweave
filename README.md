@@ -6,16 +6,18 @@
 
 ```text
 .
-├── index.html         메인
+├── index.html         각양각칸 열어보기와 가로 사물함 목록
 ├── about.html         전시와 키비주얼 소개
 ├── style.html         스타일 엮기 프로젝트
 ├── archive.html       전시 기록 사진
-├── locker.html        각양각칸 열어보기
+├── locker.html        학생별 포스터와 사물함 상세
 ├── css/style.css      공통 스타일
-├── js/main.js         이미지가 로드되면 임시 영역을 교체
+├── js/main.js         사물함 순서와 학생별 상세 전환
+├── js/work-copy.js    학생별 포스터와 사물함의 제목·설명
 ├── assets/
 │   ├── lettering/     페이지 레터링
-│   ├── graphics/      홈, 사물함, 키비주얼 제작 과정
+│   ├── graphics/      메뉴와 뒤로가기 아이콘, 키비주얼 제작 과정
+│   ├── works/         전시 대표 포스터와 학생별 작업 사진
 │   ├── archive/       전시 기록 사진
 │   └── fonts/         폰트 보관용
 └── reference/         첨부한 레이아웃 시안
@@ -25,36 +27,45 @@
 
 ## 이미지 추가
 
-아래 경로에 대소문자와 확장자를 맞춰 원본 파일을 저장한 뒤 페이지를 새로고침하면 됩니다. 파일이 없거나 불러올 수 없으면 임시 영역이 표시됩니다. 홈 링크는 이미지가 들어오기 전에도 작동합니다.
+아래 경로에 대소문자와 확장자를 맞춰 원본 파일을 저장한 뒤 페이지를 새로고침하면 됩니다. 파일이 없거나 불러올 수 없으면 임시 영역이 표시됩니다. 메뉴와 뒤로가기는 SVG를 넣기 전에도 작동합니다.
 
 | 저장 위치 | 파일명 | 사용 위치 |
 | --- | --- | --- |
-| `assets/lettering/` | `main.svg` | 메인 레터링 |
+| `assets/lettering/` | `explore.svg` | 각양각칸 열어보기 제목 |
+| `assets/lettering/` | `gak-black.svg`, `yang-black.svg`, `kan-black.svg` | 사물함 목록 하단 블랙 포스터 |
+| `assets/lettering/` | `gak-white.svg`, `yang-white.svg`, `kan-white.svg` | 사물함 목록 하단 화이트 포스터 |
 | `assets/lettering/` | `about.svg` | 전시 소개 제목 |
 | `assets/lettering/` | `style.svg` | 스타일 엮기 프로젝트 제목 |
 | `assets/lettering/` | `archive.svg` | 아카이빙 제목 |
 | `assets/lettering/` | `keyvisual.svg` | 전시 소개의 키비주얼 소제목 |
-| `assets/graphics/` | `home.svg` | 내부 페이지 네 곳의 홈 링크 |
-| `assets/graphics/` | `locker-top.svg` | 메인 상단 사물함 |
-| `assets/graphics/` | `locker-bottom.svg` | 메인 하단 사물함 |
+| `assets/graphics/` | `menu.svg`, `back.svg` | 공통 햄버거 메뉴, 학생 상세 뒤로가기 |
 | `assets/graphics/` | `keyvisual-process.svg` | 전시 소개의 키비주얼 제작 과정 |
+| `assets/works/` | `exhibition-poster-1.svg`, `exhibition-poster-2.svg` | 첫 구역 왼쪽의 전시 대표 포스터 |
+| `assets/works/` | `01-poster.jpg`, `01-locker.jpg` 등 | 학생별 포스터와 사물함 사진 |
 | `assets/archive/` | `01.jpg`, `02.jpg`, `03.jpg` | 아카이빙 사진 세 곳 |
 
 아카이빙에 사진을 더 추가하려면 `archive.html`의 마지막 사진 항목을 복제해 `src`와 `alt`를 바꾸세요. 홀수 번째는 왼쪽, 짝수 번째는 오른쪽에 자동으로 정렬됩니다.
+
+하단 글자 포스터는 `207:295` 비율로 표시합니다. 각 글자와 배경색에 해당하는 SVG 한 개가 시안의 여러 칸에서 재사용됩니다.
+
+학생 이름과 전시장 순서는 `js/main.js`의 `exhibitionGroups`에서 관리합니다. 각 학생의 두 자리 ID를 이미지 파일명에 사용합니다. 상세의 제목과 설명은 `js/work-copy.js`에서 같은 ID 아래 `poster`와 `locker`로 나눠 등록합니다. `title`은 작품명이며 `description`과 `descriptionEn`은 각각 국문과 영문 설명입니다. 예를 들어 `locker.html?student=01`은 오지원 학생의 상세입니다.
 
 ## 디자인과 본문 수정
 
 `css/style.css` 상단의 `:root`에서 공통 수치를 수정할 수 있습니다.
 
-본문과 메뉴는 `assets/fonts/`의 Pretendard Medium 웹폰트를 사용합니다. Illustrator 아트보드 폭 828pt를 기준으로 본문 글자 25pt와 행간 40pt를 화면 폭에 비례해 적용합니다. 메인 메뉴는 항목당 한 줄이며 항목 간격은 배치 변수로 조정합니다. [Pretendard 공식 배포](https://github.com/orioncactus/pretendard/releases/tag/v1.3.9)
+본문과 메뉴는 `assets/fonts/`의 Pretendard Medium 웹폰트를 사용합니다. Illustrator 아트보드 폭 828pt를 기준으로 본문 글자 25pt와 행간 40pt를 화면 폭에 비례해 적용합니다. [Pretendard 공식 배포](https://github.com/orioncactus/pretendard/releases/tag/v1.3.9)
+
+학생별 영문 설명에는 공식 배포본의 을유1945 Regular 웹폰트를 사용합니다. [을유문화사 서체 안내](https://www.eulyoo.co.kr/member/font.php)
 
 | 항목 | CSS 변수 |
 | --- | --- |
 | 배경과 글자색 | `--background-color`, `--text-color` |
-| 본문과 메뉴 서체 | `--font-family`, `--font-weight`, `--font-size-pt`, `--body-leading-pt`, `--body-letter-spacing`, `--menu-font-size`, `--menu-letter-spacing` |
+| 본문과 메뉴 서체 | `--font-family`, `--font-weight`, `--font-size-pt`, `--body-leading-pt`, `--body-letter-spacing`, `--menu-font-size` |
 | 최대 폭과 공통 여백 | `--page-max-width`, `--inner-gutter`, `--inner-top`, `--inner-bottom` |
-| 홈 버튼과 내부 레터링 | `--home-width`, `--home-height`, `--home-gap`, `--inner-lettering-height` |
-| 메인 레터링과 메뉴 배치 | `--main-lettering-width`, `--main-lettering-gap`, `--main-menu-*`, `--menu-row-spacing` |
+| 상단 메뉴와 내부 레터링 | `--tap-size`, `--header-gap`, `--inner-lettering-height` |
+| 사물함 목록과 학생 상세 | `--exhibition-gutter`, `--exhibition-inline-offset`, `--exhibition-gap`, `--exhibition-tile-gap`, `--exhibition-group-width`, `--exhibition-tile-ratio`, `--poster-ratio`, `--work-gutter` |
+| 학생 상세의 제목, 이름, 설명 크기 | `--work-title-size-pt` (36pt), `--work-student-size-pt` (23pt), `--work-description-size-pt` (21pt) |
 | 소개문 너비와 문단 간격 | `--about-copy-width`, `--about-first-paragraph-width`, `--about-copy-gap`, `--style-copy-width`, `--paragraph-gap` |
 | 키비주얼 여백과 이미지 폭 | `--keyvisual-section-gap`, `--keyvisual-copy-gap`, `--keyvisual-copy-width`, `--keyvisual-process-width`, `--about-bottom` |
 | 사진 너비와 간격 | `--archive-photo-width`, `--archive-gap` |
