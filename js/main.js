@@ -56,6 +56,7 @@ function animatePageArrival() {
 }
 
 function workImagePath(id, view) {
+  if (view === "poster") return `./assets/works/srgb/${id}-poster.png`;
   return `./assets/works/${id}-${view}.jpg`;
 }
 
@@ -215,6 +216,11 @@ function renderWork(article) {
   const back = article.querySelector(".work-back");
   const left = readScrollPosition();
   back.href = left === null ? `./index.html#student-${id}` : `./index.html?left=${left}`;
+  back.addEventListener("click", (event) => {
+    if (isRegularLinkClick(event, back) && !reducedMotion.matches) {
+      markPageArrival(back.href);
+    }
+  });
 
   studentName.textContent = name;
   document.title = `${name} | 각양각칸`;
@@ -226,7 +232,6 @@ function renderWork(article) {
   }
 
   const textElements = [title, studentName, description];
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let textAnimations = [];
   let activeView = "poster";
 

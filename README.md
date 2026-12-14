@@ -41,7 +41,9 @@
 | `assets/graphics/` | `menu.svg`, `back.svg` | 공통 햄버거 메뉴, 학생 상세 뒤로가기 |
 | `assets/graphics/` | `keyvisual-process.svg` | 전시 소개의 키비주얼 제작 과정 |
 | `assets/works/` | `exhibition-poster-1.svg`, `exhibition-poster-2.svg` | 첫 구역 왼쪽의 전시 대표 포스터 |
-| `assets/works/` | `01-poster.jpg`, `01-locker.jpg` 등 | 학생별 포스터와 사물함 사진 |
+| `assets/works/` | `01-poster.jpg` 등 | 학생별 인쇄용 포스터 원본 |
+| `assets/works/srgb/` | `01-poster.png` 등 | 목록과 상세에 표시하는 학생별 sRGB 포스터 |
+| `assets/works/` | `01-locker.jpg` 등 | 학생별 사물함 사진 |
 | `assets/archive/` | `01.jpg`, `02.jpg`, `03.jpg` | 아카이빙 사진 세 곳 |
 
 아카이빙에 사진을 더 추가하려면 `archive.html`의 마지막 사진 항목을 복제해 `src`와 `alt`를 바꾸세요. 홀수 번째는 왼쪽, 짝수 번째는 오른쪽에 자동으로 정렬됩니다.
@@ -49,6 +51,13 @@
 하단 글자 포스터는 `207:295` 비율로 표시합니다. 각 글자와 배경색에 해당하는 SVG 한 개가 시안의 여러 칸에서 재사용됩니다.
 
 학생 이름과 전시장 순서는 `js/main.js`의 `exhibitionGroups`에서 관리합니다. 각 학생의 두 자리 ID를 이미지 파일명에 사용합니다. 상세의 제목과 설명은 `js/work-copy.js`에서 같은 ID 아래 `poster`와 `locker`로 나눠 등록합니다. `title`은 작품명이며 `description`과 `descriptionEn`은 각각 국문과 영문 설명입니다. 예를 들어 `locker.html?student=01`은 오지원 학생의 상세입니다.
+
+포스터를 교체할 때는 새 원본을 sRGB로 변환해 `assets/works/srgb/`에 같은 번호의 PNG로 저장합니다. macOS에서는 예시 명령의 파일 번호를 바꿔 변환할 수 있습니다.
+
+```sh
+sips -m '/System/Library/ColorSync/Profiles/sRGB Profile.icc' -s format png \
+  assets/works/01-poster.jpg --out assets/works/srgb/01-poster.png
+```
 
 ## 디자인과 본문 수정
 
