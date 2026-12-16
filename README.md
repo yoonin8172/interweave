@@ -9,7 +9,6 @@
 ├── index.html         각양각칸 열어보기와 가로 사물함 목록
 ├── about.html         전시와 키비주얼 소개
 ├── style.html         스타일 엮기 프로젝트
-├── archive.html       전시 기록 사진
 ├── locker.html        학생별 포스터와 사물함 상세
 ├── css/style.css      공통 스타일
 ├── js/main.js         사물함 순서와 학생별 상세 전환
@@ -18,7 +17,6 @@
 │   ├── lettering/     페이지 레터링
 │   ├── graphics/      메뉴와 뒤로가기 아이콘, 키비주얼 제작 과정
 │   ├── works/         전시 대표 포스터와 학생별 작업 사진
-│   ├── archive/       전시 기록 사진
 │   └── fonts/         폰트 보관용
 └── reference/         첨부한 레이아웃 시안
 ```
@@ -36,19 +34,16 @@
 | `assets/lettering/` | `gak-white.svg`, `yang-white.svg`, `kan-white.svg` | 사물함 목록 하단 화이트 포스터 |
 | `assets/lettering/` | `about.svg` | 전시 소개 제목 |
 | `assets/lettering/` | `style.svg` | 스타일 엮기 프로젝트 제목 |
-| `assets/lettering/` | `archive.svg` | 아카이빙 제목 |
 | `assets/lettering/` | `keyvisual.svg` | 전시 소개의 키비주얼 소제목 |
 | `assets/graphics/` | `menu.svg`, `back.svg` | 공통 햄버거 메뉴, 학생 상세 뒤로가기 |
 | `assets/graphics/` | `keyvisual-process.svg` | 전시 소개의 키비주얼 제작 과정 |
 | `assets/works/` | `exhibition-poster-1.svg`, `exhibition-poster-2.svg` | 첫 구역 왼쪽의 전시 대표 포스터 |
+| `assets/works/` | `exhibition-poster-1-inverted.svg`, `exhibition-poster-2-inverted.svg` | 전시 대표 포스터의 반전 버전 |
 | `assets/works/` | `01-poster.jpg` 등 | 학생별 인쇄용 포스터 원본 |
 | `assets/works/srgb/` | `01-poster.png` 등 | 목록과 상세에 표시하는 학생별 sRGB 포스터 |
 | `assets/works/` | `01-locker.jpg` 등 | 학생별 사물함 사진 |
-| `assets/archive/` | `01.jpg`, `02.jpg`, `03.jpg` | 아카이빙 사진 세 곳 |
 
-아카이빙에 사진을 더 추가하려면 `archive.html`의 마지막 사진 항목을 복제해 `src`와 `alt`를 바꾸세요. 홀수 번째는 왼쪽, 짝수 번째는 오른쪽에 자동으로 정렬됩니다.
-
-하단 글자 포스터는 `207:295` 비율로 표시합니다. 각 글자와 배경색에 해당하는 SVG 한 개가 시안의 여러 칸에서 재사용됩니다.
+하단 글자 포스터는 `207:295` 비율로 표시합니다. 포스터를 누르면 같은 글자의 다른 색상 SVG가 나타나고, 다시 누르면 원래 버전으로 돌아갑니다. 첫 구역 왼쪽의 전시 대표 포스터 두 장에도 같은 전환을 적용합니다.
 
 학생 이름과 전시장 순서는 `js/main.js`의 `exhibitionGroups`에서 관리합니다. 각 학생의 두 자리 ID를 이미지 파일명에 사용합니다. 상세의 제목과 설명은 `js/work-copy.js`에서 같은 ID 아래 `poster`와 `locker`로 나눠 등록합니다. `title`은 작품명이며 `description`과 `descriptionEn`은 각각 국문과 영문 설명입니다. 예를 들어 `locker.html?student=01`은 오지원 학생의 상세입니다.
 
@@ -77,7 +72,6 @@ sips -m '/System/Library/ColorSync/Profiles/sRGB Profile.icc' -s format png \
 | 학생 상세의 제목, 이름, 설명 크기 | `--work-title-size-pt` (36pt), `--work-student-size-pt` (23pt), `--work-description-size-pt` (21pt) |
 | 소개문 너비와 문단 간격 | `--about-copy-width`, `--about-first-paragraph-width`, `--about-copy-gap`, `--style-copy-width`, `--paragraph-gap` |
 | 키비주얼 여백과 이미지 폭 | `--keyvisual-section-gap`, `--keyvisual-copy-gap`, `--keyvisual-copy-width`, `--keyvisual-process-width`, `--about-bottom` |
-| 사진 너비와 간격 | `--archive-photo-width`, `--archive-gap` |
 
 스타일 엮기 프로젝트의 임시 소개문은 `style.html`의 `.style-copy`에서 수정할 수 있습니다. 페이지 높이는 본문과 이미지에 따라 늘어납니다.
 

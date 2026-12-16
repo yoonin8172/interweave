@@ -60,9 +60,8 @@ function workImagePath(id, view) {
   return `./assets/works/${id}-${view}.jpg`;
 }
 
-function makeTile(kind, path, label, studentId) {
-  const decorative = kind === "letter";
-  const tile = document.createElement(studentId ? "a" : "span");
+function makeTile(kind, path, label, { studentId, alternatePath } = {}) {
+  const tile = document.createElement(studentId ? "a" : "button");
   tile.className = `asset exhibition-tile exhibition-${kind}`;
   if (studentId) {
     tile.id = `student-${studentId}`;
@@ -71,16 +70,37 @@ function makeTile(kind, path, label, studentId) {
   }
 
   const image = document.createElement("img");
-  image.alt = studentId || decorative ? "" : label;
-  image.loading = "lazy";
+  image.alt = "";
+  if (studentId) image.loading = "lazy";
   image.src = path;
   const fallback = document.createElement("span");
   fallback.className = "asset-fallback";
   fallback.textContent = label;
   tile.append(image, fallback);
 
+  if (alternatePath) {
+    tile.classList.add("exhibition-keyvisual");
+    tile.type = "button";
+    tile.disabled = true;
+    tile.setAttribute("aria-label", `${label} 색 반전`);
+    tile.setAttribute("aria-pressed", "false");
+
+    const alternate = document.createElement("img");
+    alternate.className = "exhibition-keyvisual-alternate";
+    alternate.alt = "";
+    alternate.src = alternatePath;
+    tile.append(alternate);
+    Promise.all([image.decode(), alternate.decode()]).then(() => {
+      tile.disabled = false;
+    }, () => {
+      // 두 버전이 모두 있어야 색을 전환할 수 있습니다.
+    });
+    tile.addEventListener("click", () => {
+      tile.setAttribute("aria-pressed", String(tile.getAttribute("aria-pressed") === "false"));
+    });
+  }
+
   const cell = document.createElement("li");
-  if (decorative) cell.setAttribute("aria-hidden", "true");
   cell.append(tile);
   return cell;
 }
@@ -95,15 +115,21 @@ function renderExhibition(scroll) {
       for (const student of entries) {
         if (student) {
           const [id, name] = student;
-          group.append(makeTile("student", workImagePath(id, "poster"), name, id));
+          group.append(makeTile("student", workImagePath(id, "poster"), name, { studentId: id }));
         } else {
-          group.append(makeTile("poster", `./assets/works/exhibition-poster-${row + 1}.svg`, "전시 대표 포스터"));
+          const posterPath = `./assets/works/exhibition-poster-${row + 1}`;
+          group.append(makeTile("poster", `${posterPath}.svg`, `전시 대표 포스터 ${row + 1}`, {
+            alternatePath: `${posterPath}-inverted.svg`,
+          }));
         }
       }
     }
     for (const [letter, tone] of letteringRows[index]) {
       const path = `./assets/lettering/${letter}-${tone}.svg`;
-      const cell = makeTile("letter", path, letteringLabels[letter]);
+      const otherTone = tone === "black" ? "white" : "black";
+      const cell = makeTile("letter", path, letteringLabels[letter], {
+        alternatePath: `./assets/lettering/${letter}-${otherTone}.svg`,
+      });
       cell.dataset.tone = tone;
       group.append(cell);
     }
@@ -177,7 +203,7 @@ function animateMenuNavigation(menu) {
   panel.addEventListener("click", (event) => {
     const link = event.target.closest("a[href]");
     if (!link || !isRegularLinkClick(event, link) || link.href === location.href ||
-        reducedMotion.matches || typeof panel.animate !== "function") return;
+      reducedMotion.matches || typeof panel.animate !== "function") return;
 
     event.preventDefault();
     if (departure) return;
@@ -228,7 +254,11 @@ function renderWork(article) {
     const image = view.querySelector("img");
     const label = view.dataset.workImage === "poster" ? "대표 포스터" : "사물함 내부";
     image.alt = `${name} ${label}`;
-    image.src = workImagePath(id, view.dataset.workImage);
+    if (view.dataset.workImage === "locker") {
+      image.removeAttribute("src");
+    } else {
+      image.src = workImagePath(id, view.dataset.workImage);
+    }
   }
 
   const textElements = [title, studentName, description];
@@ -324,7 +354,7 @@ if (siteMenu) {
   });
 }
 
-for (const image of document.querySelectorAll(".asset > img[src]")) {
+for (const image of document.querySelectorAll(".asset > img[src]:not(.exhibition-keyvisual-alternate)")) {
   const showImage = () => {
     image.parentElement.classList.add("has-image");
     image.hidden = false;

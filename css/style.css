@@ -19,7 +19,6 @@
   --background-color: #f8f9fa;
   --text-color: #1a1a1a;
   --placeholder-color: #eceef0;
-  --archive-placeholder-color: #fff;
   --font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-weight: 500;
   /* Illustrator 아트보드에서 사용한 포인트 값을 화면 폭에 비례 적용합니다. */
@@ -54,7 +53,7 @@
   --work-student-size-pt: 35;
   --work-description-size-pt: 30;
 
-  /* 소개, 키비주얼, 아카이브 */
+  /* 소개와 키비주얼 */
   --about-bottom: calc(var(--layout-width) * 0.132);
   --about-copy-width: 93%;
   --about-first-paragraph-width: 83%;
@@ -66,16 +65,12 @@
   --keyvisual-copy-gap: calc(var(--layout-width) * 0.0335);
   --keyvisual-copy-width: 90.4%;
   --keyvisual-process-width: 78.15%;
-  --archive-photo-width: 86%;
-  --archive-gap: calc(var(--layout-width) * 0.095);
 
   /* 내부 레터링 원본 비율과 이미지 임시 영역 비율 */
   --about-lettering-ratio: calc(574.05 / 136.65);
   --style-lettering-ratio: calc(436.17 / 136.53);
-  --archive-lettering-ratio: calc(347.06 / 136.54);
   --keyvisual-lettering-ratio: calc(343.58 / 136.57);
   --keyvisual-process-ratio: 514.045 / 271.595;
-  --archive-photo-ratio: 1.42 / 1;
 }
 
 * {
@@ -167,8 +162,7 @@ a {
 }
 
 .site-menu ul,
-.exhibition-group,
-.archive-list {
+.exhibition-group {
   padding: 0;
   list-style: none;
 }
@@ -316,6 +310,10 @@ a {
   word-break: keep-all;
 }
 
+.exhibition-student.has-image {
+  background-color: var(--text-color);
+}
+
 [data-tone="black"]>.exhibition-letter,
 .exhibition-poster {
   background: var(--text-color);
@@ -325,6 +323,34 @@ a {
 .exhibition-letter.has-image,
 .exhibition-poster.has-image {
   border: 0;
+}
+
+.exhibition-keyvisual {
+  padding: 0;
+  font-family: inherit;
+}
+
+.exhibition-keyvisual:enabled {
+  cursor: pointer;
+}
+
+.exhibition-keyvisual-alternate {
+  background-color: #fff;
+  opacity: 0;
+}
+
+[data-tone="white"] .exhibition-keyvisual-alternate {
+  background-color: var(--text-color);
+}
+
+.exhibition-keyvisual[aria-pressed="true"] > .exhibition-keyvisual-alternate {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .exhibition-keyvisual-alternate {
+    transition: opacity 560ms ease-in-out;
+  }
 }
 
 .work-page {
@@ -495,10 +521,6 @@ a {
   --lettering-ratio: var(--style-lettering-ratio);
 }
 
-.archive-lettering {
-  --lettering-ratio: var(--archive-lettering-ratio);
-}
-
 .keyvisual-lettering {
   --lettering-ratio: var(--keyvisual-lettering-ratio);
 }
@@ -543,25 +565,4 @@ a {
 .keyvisual-process {
   --placeholder-ratio: var(--keyvisual-process-ratio);
   width: var(--keyvisual-process-width);
-}
-
-.archive-list {
-  display: grid;
-  justify-items: start;
-  gap: var(--archive-gap);
-  margin-block-start: var(--archive-gap);
-}
-
-.archive-photo {
-  --placeholder-ratio: var(--archive-photo-ratio);
-  width: var(--archive-photo-width);
-}
-
-.archive-photo:nth-child(even) {
-  justify-self: end;
-}
-
-.archive-photo:not(.has-image)::before {
-  background: var(--archive-placeholder-color);
-  border: 1px solid var(--text-color);
 }
