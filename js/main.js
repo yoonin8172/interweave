@@ -57,7 +57,7 @@ function animatePageArrival() {
 
 function workImagePath(id, view) {
   if (view === "poster") return `./assets/works/srgb/${id}-poster.png`;
-  return `./assets/works/${id}-${view}.jpg`;
+  return `./public/images/${id}-locker.jpg`;
 }
 
 function makeTile(kind, path, label, { studentId, alternatePath } = {}) {
@@ -254,11 +254,7 @@ function renderWork(article) {
     const image = view.querySelector("img");
     const label = view.dataset.workImage === "poster" ? "대표 포스터" : "사물함 내부";
     image.alt = `${name} ${label}`;
-    if (view.dataset.workImage === "locker") {
-      image.removeAttribute("src");
-    } else {
-      image.src = workImagePath(id, view.dataset.workImage);
-    }
+    image.src = workImagePath(id, view.dataset.workImage);
   }
 
   const textElements = [title, studentName, description];

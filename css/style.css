@@ -452,6 +452,17 @@ a {
   object-position: left top;
 }
 
+.work-view[data-work-image="locker"]>img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 바닥에 놓인 카드와 소품을 화면에 남깁니다. */
+.work-view>img[src$="/21-locker.jpg"],
+.work-view>img[src$="/22-locker.jpg"] {
+  object-position: center 80%;
+}
+
 .work-copy {
   margin-block-start: calc(var(--layout-width) * 0.04);
   text-align: start;

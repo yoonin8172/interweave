@@ -13,6 +13,7 @@
 ├── css/style.css      공통 스타일
 ├── js/main.js         사물함 순서와 학생별 상세 전환
 ├── js/work-copy.js    학생별 포스터와 사물함의 제목·설명
+├── public/images/     학생별 사물함 내부 사진
 ├── assets/
 │   ├── lettering/     페이지 레터링
 │   ├── graphics/      메뉴와 뒤로가기 아이콘, 키비주얼 제작 과정
@@ -41,7 +42,9 @@
 | `assets/works/` | `exhibition-poster-1-inverted.svg`, `exhibition-poster-2-inverted.svg` | 전시 대표 포스터의 반전 버전 |
 | `assets/works/` | `01-poster.jpg` 등 | 학생별 인쇄용 포스터 원본 |
 | `assets/works/srgb/` | `01-poster.png` 등 | 목록과 상세에 표시하는 학생별 sRGB 포스터 |
-| `assets/works/` | `01-locker.jpg` 등 | 학생별 사물함 사진 |
+| `public/images/` | `01-locker.jpg` 등 | 학생별 사물함 내부 사진 |
+
+사물함 내부 사진은 1000 × 1422px의 sRGB JPG를 권장합니다. `public/images/`에서 학생 번호에 맞는 파일을 교체하면 상세 화면에 반영됩니다. 사진은 원본 비율을 유지하면서 포스터 영역을 채웁니다. 21번과 22번은 하단 전시물이 보이도록 `css/style.css`에서 표시 위치를 조정했습니다.
 
 하단 글자 포스터는 `207:295` 비율로 표시합니다. 포스터를 누르면 같은 글자의 다른 색상 SVG가 나타나고, 다시 누르면 원래 버전으로 돌아갑니다. 첫 구역 왼쪽의 전시 대표 포스터 두 장에도 같은 전환을 적용합니다.
 
