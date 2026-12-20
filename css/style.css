@@ -575,7 +575,7 @@ a {
 }
 
 .style-process-copy {
-  margin-block-start: var(--about-copy-gap);
+  margin-block-start: 0;
 }
 
 .style-process-copy>p:first-child {
@@ -584,14 +584,16 @@ a {
 
 .style-gallery {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--about-copy-gap);
   margin-block-start: var(--about-copy-gap);
 }
 
 .style-reference-pair {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* 두 원본의 가로세로 비율(1196/880, 1848/980)에 맞춰 높이를 통일합니다. */
+  grid-template-columns: minmax(0, 1.3591fr) minmax(0, 1.8857fr);
   gap: clamp(8px, calc(var(--layout-width) * 0.02), 16px);
-  width: 82%;
 }
 
 .style-gallery figure {
@@ -606,8 +608,6 @@ a {
 
 .style-exhibition-view {
   width: 66%;
-  margin-block-start: var(--about-copy-gap);
-  margin-inline-start: -3%;
 }
 
 .keyvisual {
